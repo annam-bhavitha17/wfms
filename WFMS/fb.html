@@ -1,0 +1,213 @@
+Conversation opened. 1 read message.
+
+Skip to content
+Using Gmail with screen readers
+40 of 304
+(no subject)
+Inbox
+
+Srija Bittu
+Attachments
+18 Nov 2025, 11:20
+to me
+
+waste food management system
+ 9 attachment
+  •  Scanned by Gmail
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback - Waste Food Management System</title>
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        body {
+            background: #f1f8f4;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .feedback-card {
+            width: 90%;
+            max-width: 550px;
+            background: #fff;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #2b7a0b;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2b7a0b;
+            box-shadow: 0 0 5px #2b7a0b50;
+        }
+
+        /* STAR CONTAINER */
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label {
+            font-size: 40px;
+            cursor: pointer;
+            color: #ccc;
+            transition: 0.3s;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2b7a0b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 17px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1f6008;
+            transform: scale(1.02);
+        }
+
+        /* SUCCESS POPUP */
+        #successPopup {
+            display: none;
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 25px;
+            width: 80%;
+            max-width: 350px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: popup 0.4s ease;
+        }
+
+        @keyframes popup {
+            from { transform: translate(-50%, -40%); opacity: 0; }
+            to { transform: translate(-50%, -50%); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div class="feedback-card">
+    <h2>Share Your Feedback</h2>
+
+    <form id="feedbackForm">
+
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+
+        <h3 style="text-align:center; color:#2b7a0b;">Rate Us</h3>
+
+        <!-- STAR RATING -->
+        <div class="stars">
+            <input type="radio" name="rate" id="s5" value="5"><label for="s5">★</label>
+            <input type="radio" name="rate" id="s4" value="4"><label for="s4">★</label>
+            <input type="radio" name="rate" id="s3" value="3"><label for="s3">★</label>
+            <input type="radio" name="rate" id="s2" value="2"><label for="s2">★</label>
+            <input type="radio" name="rate" id="s1" value="1"><label for="s1">★</label>
+        </div>
+
+        <textarea placeholder="Write your feedback..." required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup">
+    <h3 style="color:#2b7a0b;">Thank You!</h3>
+    <p>Your feedback has been submitted successfully.</p>
+</div>
+<script>
+    // *************** STAR COLOR LOGIC *****************
+    const stars = document.querySelectorAll(".stars label");
+    const inputs = document.querySelectorAll(".stars input");
+
+    inputs.forEach((radio, i) => {
+        radio.addEventListener("change", () => {
+            let rating = radio.value;
+
+            // Reset all stars
+            stars.forEach(star => star.style.color = "#ccc");
+
+            // Apply new colors
+            for (let j = 0; j < 5; j++) {
+                if (j >= 5 - rating) {
+
+                    if (rating <= 2) {
+                        stars[j].style.color = "red";      // 1-2 stars
+                    }
+                    else if (rating == 3) {
+                        stars[j].style.color = "gold";     // 3 stars
+                    }
+                    else {
+                        stars[j].style.color = "green";    // 4-5 stars
+                    }
+                }
+            }
+        });
+    });
+
+
+    // *************** SUCCESS POPUP *****************
+    document.getElementById("feedbackForm").onsubmit = function(e) {
+        e.preventDefault();
+
+        document.getElementById("successPopup").style.display = "block";
+
+        setTimeout(() => {
+            document.getElementById("successPopup").style.display = "none";
+        }, 2500);
+
+        this.reset();
+
+        // Reset stars after submit
+        stars.forEach(star => star.style.color = "#ccc");
+    };
+</script>
+
+</body>
+</html>
+fb.html
+Displaying index.html.
